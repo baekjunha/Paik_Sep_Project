@@ -1,0 +1,53 @@
+<h2>VPSync에 가장 효율적인 작품 구조</h2>
+<p class="subtitle">기존 Sequence·Shot·Reset·조명 제어를 유지하고, 실시간 관객 반응만 얹는 하이브리드 루프입니다.</p>
+
+<div class="mockup">
+  <div class="mockup-header">관객 경험 흐름 · 약 60초 후 자동 순환</div>
+  <div class="mockup-body">
+    <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:12px;align-items:stretch">
+      <div style="padding:20px;border:1px solid #3b82f6;border-radius:12px;background:rgba(59,130,246,.08)">
+        <div class="label">IDLE · 무한 루프</div>
+        <h3>빛의 호흡</h3>
+        <p>관객을 기다리는 저강도 Niagara·음향. 카메라는 사람 감지만 수행.</p>
+      </div>
+      <div style="display:flex;align-items:center;font-size:26px">→</div>
+      <div style="padding:20px;border:1px solid #8b5cf6;border-radius:12px;background:rgba(139,92,246,.08)">
+        <div class="label">SHOT 01 · 10초</div>
+        <h3>Awaken</h3>
+        <p>관객 감지 시 Sequence 시작. 조명·음향·색상이 깨어남.</p>
+      </div>
+      <div style="display:flex;align-items:center;font-size:26px">→</div>
+      <div style="padding:20px;border:1px solid #ec4899;border-radius:12px;background:rgba(236,72,153,.08)">
+        <div class="label">SHOT 02 · 35초</div>
+        <h3>Echo</h3>
+        <p>관객 위치·속도에 따라 실루엣, 입자, 잔상이 실시간 반응.</p>
+      </div>
+      <div style="display:flex;align-items:center;font-size:26px">→</div>
+      <div style="padding:20px;border:1px solid #10b981;border-radius:12px;background:rgba(16,185,129,.08)">
+        <div class="label">SHOT 03 · 15초</div>
+        <h3>Release</h3>
+        <p>잔상이 흩어지고 조명·음향이 정리된 뒤 IDLE로 자동 복귀.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+  <h3>기존 프로젝트를 그대로 활용하는 지점</h3>
+  <div class="options" data-multiselect>
+    <div class="option" data-choice="sequence" onclick="toggleSelect(this)">
+      <div class="letter">1</div><div class="content"><h3>Master Sequence</h3><p>세 막의 시간, 조명, 카메라, 음향 큐를 관리합니다.</p></div>
+    </div>
+    <div class="option" data-choice="realtime" onclick="toggleSelect(this)">
+      <div class="letter">2</div><div class="content"><h3>실시간 반응 레이어</h3><p>Vision 입력은 Niagara와 Material 파라미터만 계속 갱신합니다.</p></div>
+    </div>
+    <div class="option" data-choice="ops" onclick="toggleSelect(this)">
+      <div class="letter">3</div><div class="content"><h3>VPSync 운영 레이어</h3><p>운영 UI, nDisplay, 원격 제어, 일시정지·재시작·리뷰를 담당합니다.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="pros-cons">
+  <div class="pros"><h4>효율적인 이유</h4><ul><li>기존 Shot/Reset 구조 재사용</li><li>작품성과 시스템성을 함께 증명</li><li>짧고 반복 가능한 촬영 데모</li><li>관객이 없어도 자동 데모 가능</li></ul></div>
+  <div class="cons"><h4>의도적으로 제외</h4><ul><li>긴 서사형 영상 제작</li><li>모든 동작의 키프레임화</li><li>복수 작품·복잡한 메뉴</li><li>대규모 AI 모델 학습</li></ul></div>
+</div>
